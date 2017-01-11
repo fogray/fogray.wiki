@@ -23,3 +23,15 @@ gem sources -l                              // 查询是否替换成功
 gem install jekyll
 jekyll -v
 ```
+##4、使用jekyll（Windows10 Powershell）
+```
+mkdir jekyllworkspace
+cd jekyworkspace
+jekyll new myblog //创建自己的项目
+```
+启动jekyll服务
+```
+jekyll serv
+```
+启动后，通过浏览器访问：[http://localhost:4000](http://localhost:4000)。
+通过jekyll new 创建新项目后，默认采用的模板theme是minima，theme路径是：ruby安装目录\lib\ruby\gems\2.3.0\gems\minima-2.1.0
