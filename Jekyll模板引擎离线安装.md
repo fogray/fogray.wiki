@@ -22,6 +22,7 @@ ruby 2.0.0p648 (2015-12-16) [x86_64-linux]
 ruby 2.4.0p0 (2016-12-24 revision 57164) [x86_64-linux]
 ```
 ## 2、下载并安装jekyll所需gem文件
+下载地址：[https://rubygems.org/gems](https://rubygems.org/gems)<br>
 gem列表：
 ```
 # gem install liquid-3.0.0.gem 
@@ -41,5 +42,13 @@ gem列表：
 # gem install pathutil-0.14.0.gem 
 # gem install public_suffix-2.0.5.gem 
 # gem install addressable-2.5.0.gem 
+# gem install bundler-1.13.7.gem
+# gem install jekyll-feed-0.6.0.gem
 # gem install jekyll-3.3.1.gem
+# gem install minima-2.1.0.gem
+```
+安装完成后，验证jekyll
+```
+# jekyll -v
+jekyll 3.3.1
 ```
