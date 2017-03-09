@@ -47,6 +47,21 @@ input{
         port=>9999 #监听本机的9999端口，接收udp信息
     }
 }
+filter{
+        mutate{
+                split=>{"message"=>"|"}
+                add_field =>{ "COL1"=> "%{[message][0]}" }
+                add_field =>{ "COL2"=> "%{[message][1]}" }
+                add_field =>{ "COL3"=> "%{[message][2]}" }
+                add_field =>{ "COL4"=> "%{[message][3]}" }
+                add_field =>{ "COL5"=> "%{[message][4]}" }
+                add_field =>{ "COL6"=> "%{[message][5]}" }
+                add_field =>{ "COL7"=> "%{[message][6]}" }
+                add_field =>{ "COL8"=> "%{[message][7]}" }
+                remove_field => ["message"]
+
+        }
+}
 output{
     stdout{
         codec=>rubydebug
@@ -75,15 +90,22 @@ output{
 启动Kafka、Logstash后，就可以向虚拟机的9999端口发送UDP请求，logstash监听到9999端口的udp请求后，logstash作为kafka的producer角色，通过kafka输出插件，转发到kafka，此时kafka的wifi_sniffer消费端，就可以接收到该消息；<br>
 模拟发送udp请求：
 ```
-echo "48cd02#F4:8C:50:0A:B9:87|FF:FF:FF:FF:FF:FF|00|04|5|-80#Mar 1, 2017 8:34:59 AM" > /dev/udp/localhost/9999
+echo "48cd02|F4:8C:50:0A:B9:87|FF:FF:FF:FF:FF:FF|00|04|5|-80|Mar 1, 2017 8:34:59 AM" > /dev/udp/localhost/9999
 ```
 logstash接收到的数据：
 ```
 {
-       "message" => "48cd02#F4:8C:50:0A:B9:87|FF:FF:FF:FF:FF:FF|00|04|5|-80#Mar 1, 2017 8:34:59 AM\n",
       "@version" => "1",
-    "@timestamp" => "2017-03-07T08:38:46.470Z",
-          "host" => "127.0.0.1"
+    "@timestamp" => "2017-03-09T12:32:55.352Z",
+          "host" => "0:0:0:0:0:0:0:1",
+          "col1" => "48cd02",
+          "col2" => "F4:8C:50:0A:B9:87",
+          "col3" => "FF:FF:FF:FF:FF:FF",
+          "col4" => "00",
+          "col5" => "04",
+          "col6" => "5",
+          "col7" => "-80",
+          "COL8" => "Mar 1, 2017 8:34:59 AM\n"
 }
 ```
 Kafka wifi_sniffer消费端接收到的数据：
