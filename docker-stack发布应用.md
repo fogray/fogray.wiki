@@ -1,4 +1,5 @@
 ##下载docker1.13.1
+
 Docker在1.13.1版本，开始支持docker stack应用集群创建<br>
 [官方文档](https://docs.docker.com/engine/installation/linux/centos/)
 
@@ -31,9 +32,11 @@ services: ##该stack中的service列表
       - "DB_PWD=root" ##指定apm数据库的root访问密码
 ```
 ##发布stack
+
 发布名为apm的stack，该stack有两个service：apm_db、apm_web
 ```
 docker stack deploy -c apm.yml apm
 ```
 ##验证
+
 浏览器访问:http://192.168.56.31:8080/apm
