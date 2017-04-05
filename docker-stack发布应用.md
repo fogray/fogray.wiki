@@ -3,6 +3,7 @@ Docker在1.13.1版本，开始支持docker stack应用集群创建<br>
 [官方文档](https://docs.docker.com/engine/installation/linux/centos/)
 
 ##编写stackfile
+
 以APM为例，APM应用包括两个服务：mysql数据库服务、apm服务<br/>
 apm.yml：
 ```
