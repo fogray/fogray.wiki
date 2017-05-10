@@ -5,15 +5,7 @@ Docker应用商店，基于Docker1.13.1开发，满足开发者打包Docker镜�
 1、github上创建代码仓库，并上传程序编译文件；<br>
 2、在创建的代码根目录下，创建两个文件：Dockerfile（Docker镜像构建文件）和build.sh（镜像自动构建调用Shell脚本）；<br>
 3、Dockerfile编写<br>
-以apm为例，目录结构为：<br>
-```
-WEB-INF
-skins
-Dockerfile
-README.md
-build.sh
-index.jsp
-```
+[Dockerfile说明文档](http://www.docker.org.cn/article/114.html)
 Dockerfile内容：
 ```
 FROM tomcat:latest
@@ -39,6 +31,8 @@ echo "*******************end**************" >> $buildlog
 
 ### 创建应用
 打开Docker云平台[https://dev.imaicloud.com](https://dev.imaicloud.com)并登录，登录成功后打开应用商店[http://dev.imaicloud.com/dc-web/](http://dev.imaicloud.com/dc-web/)，点击发布应用按钮。
+![](https://fogray.github.io/fogray/images/appstore/appstore.png)
 
 ## 用户安装部署应用
 登录Docker云平台，应用商店中选择要部署的应用，进入应用详情页面，点击安装，等待安装完成后，自动跳转到应用列表页面。
+![](https://fogray.github.io/fogray/images/appstore/appdeploy.png)
