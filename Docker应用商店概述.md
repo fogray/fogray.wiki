@@ -34,8 +34,11 @@ docker build -t apm . | tee -a $buildlog
 echo "*******************end**************" >> $buildlog
 ```
 ### 配置Webhook
-在建立的github仓库，选择"Settings"-"Webhooks & services"-"Add Webhook"按钮，在"Payload URL"输入框输入“http://dev.imaicloud.com/lswebhook”(Logstash Docker镜像自动构建服务)，"Content type"选择"application/json"选项,保存。
+在建立的github仓库，选择"Settings"-"Webhooks & services"-"Add Webhook"按钮，在"Payload URL"输入框输入“http://dev.imaicloud.com/lswebhook” (Logstash Docker镜像自动构建服务)，"Content type"选择"application/json"选项,保存。
 设置完成后，当该库下任意文件被修改并push后，就会触发Webhook设置的构建服务。
 
 ### 创建应用
-打开Docker云平台(https://dev.imaicloud.com)[https://dev.imaicloud.com]并登录，登录成功后打开应用商店(http://dev.imaicloud.com/dc-web/)[http://dev.imaicloud.com/dc-web/]
+打开Docker云平台[https://dev.imaicloud.com](https://dev.imaicloud.com)并登录，登录成功后打开应用商店[http://dev.imaicloud.com/dc-web/](http://dev.imaicloud.com/dc-web/)，点击发布应用按钮。
+
+## 用户安装部署应用
+登录Docker云平台，应用商店中选择要部署的应用，进入应用详情页面，点击安装，等待安装完成后，自动跳转到应用列表页面。
