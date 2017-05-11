@@ -2,32 +2,21 @@
 Docker应用商店，基于Docker1.13.1开发，满足开发者打包Docker镜像、编排发布Stack应用、安装调试应用等功能
 ## 开发者发布应用
 ### 打包应用镜像
+使用[Docker官方镜像仓库](https://hub.docker.com)<br>
+步骤：<br>
 1、github上创建代码仓库，并上传程序编译文件；<br>
-2、在创建的代码根目录下，创建两个文件：Dockerfile（Docker镜像构建文件）和build.sh（镜像自动构建调用Shell脚本）；<br>
+2、在创建的代码根目录下，创建两个文件：Dockerfile（Docker镜像构建文件）；<br>
 3、Dockerfile编写<br>
 [Dockerfile说明文档](http://www.docker.org.cn/article/114.html)
-Dockerfile内容：
+Dockerfile例子：
 ```
 FROM tomcat:latest
 ADD . /usr/local/tomcat/webapps/apm/
 ```
 在该Dockerfile中包含了基础镜像：tomcat:latest、构建打包的内容(根目录下所有内容)<br>
-4、build.sh自动构建脚本编写：
-```
-#!/bin/bash
-
-#1 创建构建日志文件
-CURDATE=$(date '+%Y-%m-%d_%H%M%S')
-buildlog=/var/owncloud/data/admin/files/apm/logs/build_$CURDATE.log
-touch $buildlog
-echo "*******************start**************" >> $buildlog
-#2 构建image
-docker build -t apm . | tee -a $buildlog
-echo "*******************end**************" >> $buildlog
-```
-### 配置Webhook
-在建立的github仓库，选择"Settings"-"Webhooks & services"-"Add Webhook"按钮，在"Payload URL"输入框输入“http://dev.imaicloud.com/lswebhook” (Logstash Docker镜像自动构建服务)，"Content type"选择"application/json"选项,保存。
-设置完成后，当该库下任意文件被修改并push后，就会触发Webhook设置的构建服务。
+4、登录Docker官方镜像仓库，并创建自动构建任务(Create Automated Build);
+5、选择github项目构建，选择要构建的github项目，设置要构建的项目分支(默认为master)，点击创建任务；
+6、创建成功后，当github项目有文件修改或提交时，会自动触发构建任务，在任务详情页面可以查看构建状态
 
 ### 创建应用
 打开Docker云平台[https://dev.imaicloud.com](https://dev.imaicloud.com)并登录，登录成功后打开应用商店[http://dev.imaicloud.com/dc-web/](http://dev.imaicloud.com/dc-web/)，点击发布应用按钮。
