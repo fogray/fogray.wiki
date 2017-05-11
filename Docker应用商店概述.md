@@ -1,7 +1,7 @@
 ## 概述
 Docker应用商店，基于Docker1.13.1开发，满足开发者打包Docker镜像、编排发布Stack应用、安装调试应用等功能
 ## 开发者发布应用
-### 打包应用镜像
+### 构建应用镜像
 使用[Docker官方镜像仓库](https://hub.docker.com)<br>
 步骤：<br>
 1、github上创建代码仓库，并上传程序编译文件；<br>
