@@ -25,3 +25,5 @@ ADD . /usr/local/tomcat/webapps/apm/
 ## 用户安装部署应用
 登录Docker云平台，应用商店中选择要部署的应用，进入应用详情页面，点击安装，等待安装完成后，自动跳转到应用列表页面。
 ![](https://fogray.github.io/fogray/images/appstore/appdeploy.png)
+## 访问
+部署成功后，针对应用的每个Service后台均会根据应用的Stack名称、Service名称、租户生成唯一的访问url，如：http://apm_web_bxjko3rdqjevxxrxjxm63q.swarm.imaicloud.com
